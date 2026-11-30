@@ -6,11 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @RestController
 @RequestMapping("/api/v1/developers")
@@ -91,8 +88,14 @@ public class DeveloperController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Developer> updateDeveloper(@PathVariable Long developerId, Map<String, Object> updatedValues) {
+    public ResponseEntity<Developer> updateDeveloper(@PathVariable("id") Long developerId, @RequestBody Map<String, Object> updatedValues) {
+        Developer updatedDeveloper = developerService.updateDeveloper(developerId, updatedValues);
 
+        if (updatedDeveloper == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+
+        return ResponseEntity.ok(updatedDeveloper);
     }
 
 }

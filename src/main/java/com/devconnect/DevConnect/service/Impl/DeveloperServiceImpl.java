@@ -86,4 +86,52 @@ public class DeveloperServiceImpl implements DeveloperService {
         return newDeveloper;
 
     }
+
+    @Override
+    public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues) {
+        Developer developer = developerStore.get(developerId);
+
+        if (developer == null) {
+            return null;
+        }
+
+        if (updatedValues.containsKey("name")) {
+            developer.setName((String) updatedValues.get("name"));
+        }
+        if (updatedValues.containsKey("email")) {
+            developer.setEmail((String) updatedValues.get("email"));
+        }
+        if (updatedValues.containsKey("phoneNumber")) {
+            developer.setPhoneNumber((String) updatedValues.get("phoneNumber"));
+        }
+        if (updatedValues.containsKey("bio")) {
+            developer.setBio((String) updatedValues.get("bio"));
+        }
+        if (updatedValues.containsKey("city")) {
+            developer.setCity((String) updatedValues.get("city"));
+        }
+        if (updatedValues.containsKey("linkedInURL")) {
+            developer.setLinkedInURL((String) updatedValues.get("linkedInURL"));
+        }
+        if (updatedValues.containsKey("githubInURL")) {
+            developer.setGithubInURL((String) updatedValues.get("githubInURL"));
+        }
+        if (updatedValues.containsKey("yearsOfExperience")) {
+            Object value = updatedValues.get("yearsOfExperience");
+            developer.setYearsOfExperience(value instanceof Number
+                    ? ((Number) value).doubleValue()
+                    : null);
+        }
+        if (updatedValues.containsKey("skills")) {
+            Object value = updatedValues.get("skills");
+            if (value instanceof List<?> skills) {
+                developer.setSkills(skills.stream()
+                        .filter(skill -> skill instanceof String)
+                        .map(skill -> (String) skill)
+                        .toList());
+            }
+        }
+
+        return developer;
+    }
 }
