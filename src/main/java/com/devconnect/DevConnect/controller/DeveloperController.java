@@ -24,8 +24,14 @@ public class DeveloperController {
 
 
     @GetMapping
-    public List<Developer> getDevelopers() {
-        return developerService.getAllDevelopers();
+    public ResponseEntity<List<Developer>> getAllDevelopers() {
+        List<Developer> allDevelopers = developerService.getAllDevelopers();
+
+        if(allDevelopers == null || allDevelopers.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(allDevelopers);
     }
 
     // Path Variable
@@ -48,8 +54,13 @@ public class DeveloperController {
             @RequestParam(defaultValue = "0") int cpunt
     ) {
 
-        return ResponseEntity.ok(developerService.getDevelopersBySkill(skill));
+        List<Developer> developerWithSkills = developerService.getDevelopersBySkill(skill);
 
+        if(developerWithSkills == null || developerWithSkills.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+
+        return ResponseEntity.ok(developerWithSkills);
     }
 
     @PostMapping
@@ -88,14 +99,10 @@ public class DeveloperController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<Developer> updateDeveloper(@PathVariable("id") Long developerId, @RequestBody Map<String, Object> updatedValues) {
-        Developer updatedDeveloper = developerService.updateDeveloper(developerId, updatedValues);
-
-        if (updatedDeveloper == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
-
-        return ResponseEntity.ok(updatedDeveloper);
+    public ResponseEntity<Developer> updateDeveloper(@PathVariable Long developerId,
+                                                     Map<String, Object> updatedValues) {
+        return ResponseEntity.ok(developerService.updateDeveloper(developerId, updatedValues));
     }
+
 
 }
