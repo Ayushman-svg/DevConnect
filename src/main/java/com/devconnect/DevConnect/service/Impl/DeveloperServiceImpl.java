@@ -1,17 +1,12 @@
 package com.devconnect.DevConnect.service.Impl;
 
 import com.devconnect.DevConnect.model.Developer;
-import com.devconnect.DevConnect.repository.DeveloperRepository;
 import com.devconnect.DevConnect.service.DeveloperService;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class DeveloperServiceImpl implements DeveloperService {
