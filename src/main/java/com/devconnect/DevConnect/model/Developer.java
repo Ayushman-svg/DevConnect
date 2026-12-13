@@ -51,7 +51,7 @@ public class Developer {
             name = "developer_skills", //Join Table Name
             joinColumns = @JoinColumn(name = "developer_id"), //FK pointing to this(Developer) entity
             inverseJoinColumns = @JoinColumn(name = "skill_id")
-     )
+    )
     private List<Skill> skills;
 
     @Column(name = "linkedin_url",
@@ -73,6 +73,9 @@ public class Developer {
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
     @JsonIgnore
     private List<Project> ownedProjects = new ArrayList<>();
+
+    @OneToMany(mappedBy = "developer", cascade = CascadeType.ALL)
+    private List<ProjectMember> enrolledProjects = new ArrayList<>();
 
     @PrePersist
     protected void onCreate() {
@@ -226,5 +229,13 @@ public class Developer {
 
     public void setOwnedProjects(List<Project> ownedProjects) {
         this.ownedProjects = ownedProjects;
+    }
+
+    public List<ProjectMember> getEnrolledProjects() {
+        return enrolledProjects;
+    }
+
+    public void setEnrolledProjects(List<ProjectMember> enrolledProjects) {
+        this.enrolledProjects = enrolledProjects;
     }
 }
