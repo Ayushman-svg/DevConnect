@@ -51,8 +51,8 @@ public class Developer {
             name = "developer_skills", //Join Table Name
             joinColumns = @JoinColumn(name = "developer_id"), //FK pointing to this(Developer) entity
             inverseJoinColumns = @JoinColumn(name = "skill_id")
-    )
-    private List<Skill> skills;
+     )
+    private List<Skill> skills = new ArrayList<>();
 
     @Column(name = "linkedin_url",
             unique = true)
